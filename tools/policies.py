@@ -41,6 +41,8 @@ def body(blocks):
         elif b.startswith("- "): out.append("<ul>" + "".join(f"<li>{md(x[2:])}</li>" for x in b.split("\n")) + "</ul>")
         else: out.append(f"<p>{md(b)}</p>")
     return "\n    ".join(out)
+# Taken off the public site (Dec 2026) but their store listings still link to these privacy pages, so they stay up, unlisted.
+UNLISTED = {"od-sela-do-vrha", "from-the-block"}
 def page(slug, title, updated, sections, lang_note=""):
     parts = []
     for sid, lang, blocks in sections:
@@ -53,6 +55,7 @@ def page(slug, title, updated, sections, lang_note=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{'<meta name="robots" content="noindex">' if slug in UNLISTED else ''}
 <title>{html.escape(title)} Privacy Policy</title>
 <link rel="icon" href="../img/favicon.png">
 <style>{CSS}</style>

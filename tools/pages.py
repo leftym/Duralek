@@ -3,12 +3,14 @@ import html, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CSS = re.search(r'CSS = """(.*?)"""', open(os.path.join(ROOT, "tools", "policies.py")).read(), re.S).group(1)
 EMAIL = "hello@duralek.games"
+# Taken off the public site (Dec 2026) but their store listings still link to these support pages, so they stay up, unlisted.
+UNLISTED = {"od-sela-do-vrha", "from-the-block"}
 GAMES = {
  "up-the-village": dict(title="Mud, Tea and Hope", genre="Football · village comedy", img="up-the-village", press=True,
    blurb="Take a muddy English village team up the leagues, and keep the village’s heart while the money and the strangers arrive. Formerly Up the Village.",
    links=[("Google Play","https://play.google.com/store/apps/details?id=com.leftym.upthevillage"),("App Store","https://apps.apple.com/app/id6832921996")],
    facts=["Single-player football club story","Free, no ads, no accounts, no tracking","Works offline","Android and iPhone"]),
- "od-sela-do-vrha": dict(title="Od Sela do Vrha", genre="Football · club owner", img="od-sela-do-vrha", press=True,
+ "od-sela-do-vrha": dict(title="Od Sela do Vrha", genre="Football · club owner", img="od-sela-do-vrha", press=False,
    blurb="From a village pitch to the top: build the squad, the stadium and the community around a small club in the Balkans. Played in Serbian and English.",
    links=[("Google Play","https://play.google.com/store/apps/details?id=com.leftym.odseladovrha")],
    facts=["Single-player football club owner game","Free, no ads, no accounts, no tracking, no purchases","Works offline","Serbian and English"]),
@@ -24,6 +26,7 @@ def page(slug, name, heading, body):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+{'<meta name="robots" content="noindex">' if slug in UNLISTED else ''}
 <title>{html.escape(g['title'])} {name}</title>
 <link rel="icon" href="../img/favicon.png">
 <style>{CSS}</style>
