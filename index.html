@@ -106,8 +106,9 @@ section{padding:56px 0}
 .store b{font:700 1.1rem/1.1 var(--body)}
 .store:hover{filter:brightness(1.25)}
 .more{display:flex;flex-wrap:wrap;gap:6px 16px;font-weight:500;font-size:.98rem}
-.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.shots img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--chip)}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.shots img:first-child{grid-column:1/-1}
+.shots img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--chip)}
 
 /* Game cards */
 .games{display:grid;grid-template-columns:1fr;gap:18px}
@@ -226,9 +227,9 @@ dialog.viewer video{display:block;max-width:min(96vw,1100px);max-height:86vh;bor
             </div>
           </div>
           <div class="shots" aria-label="Screenshots">
-            <img src="alii/img/1_village.jpg" alt="The village screen" loading="lazy" width="540" height="960">
-            <img src="alii/img/2_map.jpg" alt="The island map" loading="lazy" width="540" height="960">
-            <img src="alii/img/5_event.jpg" alt="A story event" loading="lazy" width="540" height="960">
+            <img src="alii/img/1_battle.jpg" alt="The battlefield on a shore" loading="lazy" width="1920" height="1080">
+            <img src="alii/img/2_map.jpg" alt="The map of Maui" loading="lazy" width="1920" height="1080">
+            <img src="alii/img/5_event.jpg" alt="A chief comes to visit" loading="lazy" width="1920" height="1080">
           </div>
         </div>
       </article>
